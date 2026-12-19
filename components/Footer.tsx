@@ -1,54 +1,41 @@
-import React from "react";
-import { Stack, IconButton, Link, Box, Text, useColorModeValue, Flex } from "@chakra-ui/react";
-import { siteConfig } from "../constant";
+import { useState } from "react";
+import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
+import { links } from "../constant/links";
 
-const iconProps = {
-  variant: "ghost",
-  size: "lg",
-  isRound: true,
-};
+export default function Footer() {
+  const [notice, setNotice] = useState("");
 
-const Footer = () => {
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(links.email);
+      setNotice("Copied");
+    } catch {
+      setNotice("Select the address to copy it");
+    }
+    window.setTimeout(() => setNotice(""), 2500);
+  }
+
   return (
-    <Stack
-      as="footer"
-      isInline
-      spacing={[1, 2]}
-      p={4}
-      justifyContent="space-between"
-      alignItems="center"
-      w={["100%", "90%", "90%"]}
-      maxW="container.lg"
-      mx="auto"
-    >
-      <Flex
-        flexDirection={["column", "column", "row"]}
-        flexFlow={["column-reverse", "column-reverse"]}
-        justifyContent={["center", "space-between"]}
-        alignItems="center"
-        w="100%"
-      >
-        <Text textAlign="center" fontSize="sm" color={useColorModeValue("gray.500", "gray.200")}>
-          © {new Date().getFullYear()} Kosta K{" "}
-        </Text>
-
-        <Box textAlign="center">
-          {siteConfig.author.accounts.map((sc, index) => (
-            <IconButton
-              key={index}
-              as={Link}
-              isExternal
-              href={sc.url}
-              aria-label={sc.name}
-              colorScheme={sc.type}
-              icon={sc.icon}
-              {...iconProps}
-            />
-          ))}
-        </Box>
-      </Flex>
-    </Stack>
+    <footer id="contact">
+      <div className="contact">
+        <h2>Get in touch<span className="accent">.</span></h2>
+        <div className="address">
+          <a href={`mailto:${links.email}`}>{links.email} <FiArrowUpRight aria-hidden="true" /></a>
+          <button type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy address">
+            {notice === "Copied" ? <FiCheck /> : <FiCopy />}
+          </button>
+          <span className="copyNotice" role="status">{notice}</span>
+        </div>
+      </div>
+      <div className="colophon">
+        <span>© {new Date().getFullYear()} Kosta Kirov</span>
+        <div className="footerLinks">
+          <a href={links.github}>GitHub</a>
+          <a href={links.linkedIn}>LinkedIn</a>
+          <a href={links.medium}>Medium</a>
+        </div>
+        <a href="#top" className="backTop">Back to top <FiArrowUp aria-hidden="true" /></a>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

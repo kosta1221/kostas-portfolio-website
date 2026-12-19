@@ -1,22 +1,45 @@
-import { Heading, SimpleGrid, SlideFade, Text, useColorModeValue } from "@chakra-ui/react";
-import { ProjectCard } from "../components/ProjectCard";
-import { projects } from "../constant";
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import GreekCoast from "../components/GreekCoast";
+import { links } from "../constant/links";
+import styles from "../styles/Home.module.css";
 
-export const ProjectsSection = () => {
+function MobileAppCover() {
+  const sizes = "(max-width: 760px) 32vw, (max-width: 1440px) 15vw, 205px";
   return (
-    <SlideFade in offsetY={80} delay={0.2}>
-      <Heading as="h1" fontSize={{ base: "24px", md: "30px", lg: "36px" }} mb={3}>
-        Projects
-      </Heading>
-      <Text textColor={useColorModeValue("gray.600", "gray.400")} fontSize={"lg"}>
-        Check out some of my Web Development projects -
-      </Text>
-
-      <SimpleGrid columns={[1, 1, 2, 2]} mt={5}>
-        {projects.map((project) => {
-          return <ProjectCard key={project.name} project={project} />;
-        })}
-      </SimpleGrid>
-    </SlideFade>
+    <div className={`${styles.cover} ${styles.seekers}`} aria-hidden="true">
+      <div className={styles.phones}>
+        <div className={styles.device}>
+          <Image sizes={sizes} src="/seekers-for-you-light.webp" width={720} height={1561} alt="" />
+        </div>
+        <div className={styles.device}>
+          <Image sizes={sizes} src="/seekers-map-light.webp" width={720} height={1561} alt="" />
+        </div>
+      </div>
+    </div>
   );
-};
+}
+
+export default function ProjectsSection() {
+  return (
+    <section id="work" className="section" aria-labelledby="work-title">
+      <div className="sectionHeading">
+        <h2 id="work-title">Selected work</h2>
+        <Link className="textLink" href="/archive">View archive <FiArrowRight aria-hidden="true" /></Link>
+      </div>
+      <div className={styles.projects}>
+        <Link href="/philosophy-map" className={styles.project}>
+          <div className={`${styles.cover} ${styles.map}`}><GreekCoast /></div>
+          <h3>Philosophy Map <FiArrowRight aria-hidden="true" /></h3>
+          <p>An illustrated companion to <em>Philosophize This!</em> Follow ideas across ancient Greece, China, and India.</p>
+        </Link>
+        <a href={links.seekers} className={styles.project}>
+          <MobileAppCover />
+          <h3>seekers <FiArrowUpRight aria-hidden="true" /></h3>
+          <p>A mobile app for finding people nearby to join you for a coffee, a run, or a walk by the sea.</p>
+        </a>
+      </div>
+    </section>
+  );
+}

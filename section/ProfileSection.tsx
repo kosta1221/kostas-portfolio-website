@@ -1,65 +1,39 @@
-import {
-  Avatar,
-  Box,
-  Button,
-  ButtonGroup,
-  Flex,
-  Heading,
-  LightMode,
-  Link,
-  SlideFade,
-  useColorModeValue,
-} from "@chakra-ui/react";
-import { BiPhoneCall } from "react-icons/bi";
-import Paragraph from "../components/Paragraph";
+import Image from "next/image";
+import Link from "next/link";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FiArrowDown, FiMail } from "react-icons/fi";
+import { links } from "../constant/links";
+import styles from "../styles/Home.module.css";
 
-const ProfileSection = () => {
+export default function ProfileSection() {
   return (
-    <SlideFade in offsetX={80}>
-      <Box>
-        <Flex alignItems="center" justifyContent="space-between">
-          <Heading as="h1" fontSize={{ base: "28px", md: "40px", lg: "48px" }} mb={3}>
-            Hi, I&apos;m Kosta! <span className="waving-hand">👋</span>
-          </Heading>
-          <Flex alignItems={"flex-end"}>
-            <Avatar name="Kosta K" src="/profile_picture.jpg" mb={5} size="xl" />
-          </Flex>
-        </Flex>
-        <Paragraph fontSize="2xl" lineHeight={1.6}>
-          Full-Stack & Cloud Developer, DevOps Consultant
-        </Paragraph>
-        <Paragraph fontSize="2xl" lineHeight={1.6}>
-          Building clean and resilient backends using Python / NodeJS and TypeScript.{"\n"} Mainly use React with
-          Tanstack query and modified Tailwind UI for client-side. Also passionate about improving CI/CD pipelines and
-          optimizing kubernetes environments.
-        </Paragraph>
-        <Paragraph fontSize="2xl" lineHeight={1.6}>
-          Check out some of my writing on{" "}
-          <Link
-            color={useColorModeValue("blue.500", "blue.400")}
-            href={process.env.MEDIUM_URL}
-            fontWeight="500"
-            isExternal
-          >
-            Medium
-          </Link>
-          . ✍🏻
-        </Paragraph>
-
-        <Box mt={5}>
-          <LightMode>
-            <ButtonGroup>
-              <Link href={process.env.MAILTO_URL} style={{ textDecoration: "none" }}>
-                <Button colorScheme="blue" size="sm" margin={"5px"} leftIcon={<BiPhoneCall color="white" />}>
-                  Contact Me
-                </Button>
-              </Link>
-            </ButtonGroup>
-          </LightMode>
-        </Box>
-      </Box>
-    </SlideFade>
+    <section className={styles.hero} aria-labelledby="name">
+      <div className={styles.intro}>
+        <div className="eyebrow">Backend lead at SentinelOne</div>
+        <h1 id="name">Kosta Kirov<span className="accent">.</span></h1>
+        <p>
+          I build apps and the cloud infrastructure behind them.
+          Lately, I’ve been turning a philosophy podcast into an{" "}
+          <Link href="/philosophy-map">interactive map</Link>.
+        </p>
+        <div className={styles.actions}>
+          <a href="#work" className="primary">View my work <FiArrowDown aria-hidden="true" /></a>
+          <div className={styles.socials}>
+            <a href={links.github} aria-label="GitHub" title="GitHub"><FaGithub /></a>
+            <a href={links.linkedIn} aria-label="LinkedIn" title="LinkedIn"><FaLinkedin /></a>
+            <a href={`mailto:${links.email}`} aria-label="Email Kosta" title="Email"><FiMail /></a>
+          </div>
+        </div>
+      </div>
+      <Image
+        className={styles.philosopher}
+        src="/philosopher.webp"
+        alt=""
+        width={1402}
+        height={1122}
+        unoptimized
+        preload
+      />
+    </section>
   );
-};
-
-export default ProfileSection;
+}

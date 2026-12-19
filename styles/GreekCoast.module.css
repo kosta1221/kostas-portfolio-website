@@ -1,0 +1,56 @@
+.coast {
+  position: relative;
+  aspect-ratio: 5/3;
+  background: #efe3c8;
+  border-radius: 13px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.coast img,
+.coast svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.coast button {
+  position: absolute;
+  width: 44px;
+  height: 65px;
+  transform: translate(-50%, -68%);
+  align-items: flex-start;
+}
+
+.coast span {
+  flex-shrink: 0;
+  padding: 6px 10px 4px;
+  border-radius: 5px;
+  box-shadow: 0 1px 5px #3c22114a;
+  font: 550 clamp(0.87rem, 2.85cqw, 1.16rem)/1.15 var(--display);
+  background: #fff7e4;
+  color: #28241e;
+}
+
+.coast [aria-pressed="true"] span,
+.coast button:hover span {
+  color: white;
+  background: #a33217;
+}
+
+.coast button:focus-visible {
+  outline: none;
+}
+
+.coast button:focus-visible span {
+  outline: 2px solid #143635;
+  outline-offset: 2px;
+}
+
+@container (max-width: 440px) {
+  .coast button:first-of-type span {
+    transform: translateX(17px);
+  }
+}

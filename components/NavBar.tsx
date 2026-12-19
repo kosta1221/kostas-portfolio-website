@@ -1,84 +1,39 @@
-import { useDisclosure } from "@chakra-ui/hooks";
-import { CloseIcon, HamburgerIcon } from "@chakra-ui/icons";
-import { Avatar, Box, Flex, HStack, IconButton, Link as ChakraLink, Stack, useColorModeValue } from "@chakra-ui/react";
-import NextLink from "next/link";
-import { menuLinks } from "../constant";
-import { ColorModeSwitcher } from "./ColorModeSwitcher";
+import Link from "next/link";
+import { FiArrowUpRight, FiMoon, FiSun } from "react-icons/fi";
 
-const NavBar = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+function toggleTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", root.dataset.theme);
+  } catch {
+    // The current page can still change themes when storage is disabled.
+  }
+}
 
-  const bg = useColorModeValue("gray.200", "gray.900");
-  const navLinkColor = useColorModeValue("blue.500", "blue.300");
-
-  const navItem = (
-    <>
-      {menuLinks.map((link) => (
-        <NextLink href={link.route} key={link.name} passHref>
-          <ChakraLink
-            href={link.route}
-            px={2}
-            py={1}
-            rounded={"md"}
-            _hover={{
-              textDecoration: "none",
-              bg,
-            }}
-            color={navLinkColor}
-            onClick={isOpen ? onClose : onOpen}
-          >
-            {link.name}
-          </ChakraLink>
-        </NextLink>
-      ))}
-    </>
-  );
-
+export default function NavBar() {
   return (
-    <>
-      <Box bg={useColorModeValue("white", "gray.700")} px={4} boxShadow={"lg"}>
-        <Flex
-          h={16}
-          alignItems={"center"}
-          justifyContent={"space-between"}
-          w={["95%", "95%", "95%"]}
-          maxW={"container.lg"}
-          mx="auto"
-        >
-          <IconButton
-            size={"md"}
-            icon={isOpen ? <CloseIcon /> : <HamburgerIcon />}
-            aria-label={"Open Menu"}
-            display={["inherit", "inherit", "none"]}
-            onClick={isOpen ? onClose : onOpen}
-          />
-          <HStack spacing={8} alignItems={"center"}>
-            <Avatar
-              as={ChakraLink}
-              size="md"
-              href="/"
-              src="/profile_picture.jpg"
-              _hover={{ borderColor: "blue.500" }}
-            />
-            <HStack as="nav" spacing="4" display={{ base: "none", md: "flex" }}>
-              {navItem}
-            </HStack>
-          </HStack>
-          <Flex alignItems={"center"}>
-            <ColorModeSwitcher justifySelf="flex-end" />
-          </Flex>
-        </Flex>
-
-        {isOpen && (
-          <Box pb={4} w={["100%", "100%", "80%"]} maxW={"container.lg"} display={["inherit", "inherit", "none"]}>
-            <Stack as={"nav"} spacing={4}>
-              {navItem}
-            </Stack>
-          </Box>
-        )}
-      </Box>
-    </>
+    <header className="header">
+      <Link href="/" aria-label="Kosta Kirov home" className="mark">
+        <svg aria-hidden="true" viewBox="0 0 56 40" width="52" height="38">
+          <path fill="currentColor" d="M1 5h7v13L20 5h9L15.2 19.4 29.5 35H20L8 21.4V35H1zM35.6 5h9L31 19.4 45.4 35h-9.6L22 19.5z" />
+          <circle cx="51" cy="31.5" r="3.8" fill="var(--accent)" />
+        </svg>
+      </Link>
+      <nav aria-label="Main">
+        <Link href="/#work">Work</Link>
+        <Link href="/#writing">Writing</Link>
+        <Link href="/#about">About</Link>
+        <a href="#contact" className="contactLink">
+          <span className="wideLabel">Get in touch</span>
+          <span className="compactLabel">Contact</span>
+          <FiArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </nav>
+      <button type="button" className="theme" aria-label="Toggle light and dark theme" onClick={toggleTheme}>
+        <FiMoon className="moon" size={20} />
+        <FiSun className="sun" size={21} />
+      </button>
+    </header>
   );
-};
-
-export default NavBar;
+}

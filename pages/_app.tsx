@@ -1,16 +1,13 @@
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/newsreader/standard.css";
 import "../styles/globals.css";
-import { ChakraProvider } from "@chakra-ui/react";
 import type { AppProps } from "next/app";
 import Layout from "../components/Layout";
 
-function MyApp({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ChakraProvider>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </ChakraProvider>
+    <Layout>
+      <Component {...pageProps} />
+    </Layout>
   );
 }
-
-export default MyApp;
