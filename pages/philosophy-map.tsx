@@ -1,8 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowLeft, FiArrowRight, FiArrowUp, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import GreekCoast from "../components/GreekCoast";
+import { links } from "../constant/links";
 import { stops } from "../constant/stops";
 import styles from "../styles/Project.module.css";
 
@@ -73,9 +74,12 @@ export default function PhilosophyMap() {
         <Link href="/#work" className="textLink"><FiArrowLeft aria-hidden="true" /> Selected work</Link>
         <h1>Philosophy Map<span className="accent">.</span></h1>
         <p>
-          I’m building an illustrated companion to Stephen West’s <em>Philosophize This!</em>
-          {" "}In this preview, choose a landmark and try a thought experiment.
+          An illustrated companion to Stephen West’s <em>Philosophize This!</em>
+          {" "}Choose a landmark below to try a thought experiment.
         </p>
+        <a className={`primary ${styles.openMap}`} href={links.philosophyMap}>
+          Open the full map <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
       <MapPreview />
       <article className={styles.notes} id="notes">
@@ -107,7 +111,7 @@ export default function PhilosophyMap() {
             leave a note on a path and come back to it when a later idea gives you a
             reason to change your mind.
           </p>
-          <a className="textLink" href="#preview">Back to the map <FiArrowUp aria-hidden="true" /></a>
+          <a className="textLink" href={links.philosophyMap}>Open the full map <FiArrowUpRight aria-hidden="true" /></a>
         </div>
       </article>
     </>

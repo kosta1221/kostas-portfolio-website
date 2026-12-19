@@ -13,6 +13,6 @@ For a production preview, run `npm run lint`, `npm run typecheck`, `npm run buil
 
 - The introduction and featured projects live in `section/`. Update the writing list and bio in `pages/index.tsx`.
 - Public contact details and outbound links live in `constant/links.ts`. The old GitHub route also has a redirect in `next.config.js`.
-- `pages/philosophy-map.tsx` contains a three-stop preview and project notes. Edit the prompts and marker coordinates in `constant/stops.ts`. Answers stay in component state until visitors leave the page. The full listening app is a separate project.
+- The homepage links directly to [Philosophy Map](https://philosophy.kostak.tech/) via `links.philosophyMap`. The listening app is deployed separately. The writing link still opens the project notes and three-stop preview in `pages/philosophy-map.tsx`. Edit the preview in `constant/stops.ts`. Preview answers stay in component state until visitors leave the page.
 - Earlier projects live in `pages/archive.tsx`. Their links point to source repositories.
 - Newsreader and DM Sans are served locally via Fontsource. The hero has separate light and dark [illustrations](ARTWORK.md). The Greek landscape comes from Philosophy Map and the phone screens come from the seekers marketing assets.

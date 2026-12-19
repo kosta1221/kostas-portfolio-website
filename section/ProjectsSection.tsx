@@ -29,11 +29,11 @@ export default function ProjectsSection() {
         <Link className="textLink" href="/archive">View archive <FiArrowRight aria-hidden="true" /></Link>
       </div>
       <div className={styles.projects}>
-        <Link href="/philosophy-map" className={styles.project}>
+        <a href={links.philosophyMap} className={styles.project}>
           <div className={`${styles.cover} ${styles.map}`}><GreekCoast /></div>
-          <h3>Philosophy Map <FiArrowRight aria-hidden="true" /></h3>
+          <h3>Philosophy Map <FiArrowUpRight aria-hidden="true" /></h3>
           <p>An illustrated companion to <em>Philosophize This!</em> Follow ideas across ancient Greece, China, and India.</p>
-        </Link>
+        </a>
         <a href={links.seekers} className={styles.project}>
           <MobileAppCover />
           <h3>seekers <FiArrowUpRight aria-hidden="true" /></h3>

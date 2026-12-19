@@ -4,6 +4,7 @@ export const links = {
   github: "https://github.com/kosta1221",
   medium: "https://medium.com/@kostakirov123",
   article: "https://medium.com/@kostakirov123/puppeteer-and-lambda-container-functions-a-match-made-in-heaven-2b13a14ec5a8",
+  philosophyMap: "https://philosophy.kostak.tech/",
   seekers: "https://seekersapp.net/",
   hyperautomation: "https://www.sentinelone.com/platform/singularity-hyperautomation/",
 };

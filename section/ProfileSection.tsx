@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { FiArrowDown, FiMail } from "react-icons/fi";
 import { links } from "../constant/links";
@@ -14,7 +13,7 @@ export default function ProfileSection() {
         <p>
           I build apps and the cloud infrastructure behind them.
           Lately, I’ve been turning a philosophy podcast into an{" "}
-          <Link href="/philosophy-map">interactive map</Link>.
+          <a href={links.philosophyMap}>interactive map</a>.
         </p>
         <div className={styles.actions}>
           <a href="#work" className="primary">View my work <FiArrowDown aria-hidden="true" /></a>
